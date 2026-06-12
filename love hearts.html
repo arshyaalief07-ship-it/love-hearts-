@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Blue Heart</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    overflow:hidden;
+    height:100vh;
+}
+
+.word{
+    position:absolute;
+    color:#66b3ff;
+    font-family:Arial;
+    font-size:18px;
+    font-weight:bold;
+
+    text-shadow:
+    0 0 5px #66b3ff,
+    0 0 10px #66b3ff,
+    0 0 20px #66b3ff,
+    0 0 40px #66b3ff;
+
+    opacity:0;
+}
+</style>
+</head>
+<body>
+
+<script>
+
+const total = 90;
+
+for(let i=0;i<total;i++){
+
+    const t = (Math.PI*2*i)/total;
+
+    const x =
+    16*Math.pow(Math.sin(t),3);
+
+    const y =
+    -(13*Math.cos(t)
+    -5*Math.cos(2*t)
+    -2*Math.cos(3*t)
+    -Math.cos(4*t));
+
+    const text = document.createElement("div");
+
+    text.className = "word";
+
+    text.innerText = "I love you";
+
+    text.style.left =
+    (window.innerWidth/2 + x*25)+"px";
+
+    text.style.top =
+    (window.innerHeight/2 + y*25)+"px";
+
+    document.body.appendChild(text);
+
+    setTimeout(()=>{
+        text.style.transition =
+        "all .5s ease";
+
+        text.style.opacity = 1;
+
+    },i*50);
+}
+
+</script>
+
+</body>
+</html>
